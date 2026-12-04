@@ -1,0 +1,25 @@
+Sara Ben Ali
+Développeuse Python | Data
+sara.benali@example.com | Monastir, Tunisie
+
+Profil
+Développeuse junior passionnée par l'analyse de données et le développement d'API.
+
+Expérience
+Stage de fin d'études - Développeuse Python, DataTech (Sousse) - 2025
+Développement d'une API REST avec FastAPI pour exposer des modèles de prédiction.
+Nettoyage et analyse de données avec Pandas et NumPy sur 200 000 lignes.
+Automatisation de rapports hebdomadaires avec Python et SQL.
+
+Projets
+Prédiction de désabonnement client : modèle scikit-learn (random forest), 87 % de précision.
+Application web de gestion de stock en Django et PostgreSQL.
+
+Formation
+Licence en Informatique, ISIMM, Monastir - 2022-2025
+
+Compétences
+Python, Pandas, NumPy, scikit-learn, FastAPI, Django, SQL, PostgreSQL, Git, Docker (bases)
+
+Langues
+Arabe (natif), Français (courant), Anglais (B2)

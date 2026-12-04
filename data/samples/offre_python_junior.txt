@@ -1,0 +1,17 @@
+Développeur Python / Data Junior - DataTech
+
+Nous recherchons un(e) développeur(se) Python junior pour rejoindre notre équipe data.
+
+Missions
+- Développer et maintenir des APIs REST
+- Préparer et analyser des jeux de données
+- Déployer des services avec Docker sur le cloud
+
+Profil recherché
+- Bac+3 minimum en informatique
+- Maîtrise de Python (obligatoire)
+- Expérience avec FastAPI ou Flask (obligatoire)
+- Bonne connaissance de SQL (obligatoire)
+- Notions de Docker et de CI/CD (un plus)
+- Expérience cloud AWS ou Azure (un plus)
+- Anglais professionnel
