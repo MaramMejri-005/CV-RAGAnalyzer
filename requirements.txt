@@ -1,0 +1,7 @@
+pdfplumber
+python-docx
+python-dotenvnumpy
+sentence-transformers
+numpy
+sentence-transformers
+pytest
