@@ -1,7 +1,6 @@
-pdfplumber
+﻿pdfplumber
 python-docx
-python-dotenvnumpy
-sentence-transformers
+python-dotenv
 numpy
 sentence-transformers
-pytest
+openai

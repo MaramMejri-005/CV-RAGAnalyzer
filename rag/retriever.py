@@ -35,6 +35,16 @@ def evidence_for_offer(offer_text: str, store: VectorStore, embedder, k: int = 2
     ]
 
 
+def evidence_for_requirements(reqs: list[dict], store: VectorStore, embedder, k: int = 2):
+    """reqs = [{"text":..., "type":...}] -> chaque exigence reçoit ses k meilleures preuves."""
+    qvecs = embedder.encode([r["text"] for r in reqs])
+    return [
+        {**r, "evidence": [{"score": round(s, 3), "section": m["section"], "text": m["text"]}
+                           for s, m in store.search(q, k)]}
+        for r, q in zip(reqs, qvecs)
+    ]
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Preuves du CV pour chaque exigence de l'offre")
     ap.add_argument("cv"); ap.add_argument("offer")
