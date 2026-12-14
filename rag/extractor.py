@@ -9,11 +9,10 @@ MAX_REQS = 12
 SYSTEM = """Tu es recruteur. Extrais de l'offre les EXIGENCES vérifiables sur un CV
 (compétences, outils, diplôme, années d'expérience, langues).
 Ignore les missions, les avantages et la présentation de l'entreprise.
+Garde la langue originale de l'offre pour chaque exigence (français ou anglais). Ne traduis pas
 Réponds uniquement en JSON : {"requirements":[{"text":"...","type":"must|nice"}]}
 - "must" = obligatoire ; "nice" = un plus, apprécié, notions.
 - 12 exigences maximum, courtes, une seule compétence par exigence."""
-
-
 def get_requirements(offer_text: str) -> list[dict]:
     try:
         data = ask_json(SYSTEM, offer_text)

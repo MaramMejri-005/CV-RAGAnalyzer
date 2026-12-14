@@ -1,3 +1,4 @@
+
 from pathlib import Path
 import pytest
 from src.parser import extract_text, ParsingError
@@ -25,3 +26,20 @@ def test_texte_trop_court(tmp_path):
     f.write_text("trop court")
     with pytest.raises(ParsingError):
         extract_text(f)
+
+
+# Display the extracted text from the TXT CV
+def test_afficher_resultat_parser():
+    cv_path = SAMPLES / "cv_sara.txt"
+
+    text = extract_text(cv_path)
+
+    print("\nTEXTE EXTRAIT DU CV ")
+    print(text)
+
+    print("\nINFORMATIONS")
+    print("Type :", type(text))
+    print("Nombre de caractères :", len(text))
+
+    assert isinstance(text, str)
+    assert len(text.strip()) > 0

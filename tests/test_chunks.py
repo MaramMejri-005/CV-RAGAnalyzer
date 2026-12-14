@@ -62,3 +62,52 @@ def test_store_roundtrip(tmp_path):
     again = VectorStore.load(tmp_path / "idx")
     q = emb.encode(["FastAPI"])[0]
     assert store.search(q, 1) == again.search(q, 1)
+
+def test_afficher_pipeline_output():
+    emb = HashingEmbedder()
+
+    # 1. Split CV into sections
+    sections = split_sections(CV)
+    print("\n========== 1. SECTIONS ==========")
+    for name, body in sections:
+        print(f"\nSection: {name}")
+        print(body)
+
+    # 2. Split CV into chunks
+    chunks = chunk_cv(CV, "sara")
+    print("\n========== 2. CHUNKS ==========")
+    for chunk in chunks:
+        print(f"\nID: {chunk.idx} | Section: {chunk.section}")
+        print("Text:", chunk.text)
+
+    # 3. Convert chunks into vectors
+    vectors = emb.encode([c.text for c in chunks])
+    print("\n========== 3. EMBEDDINGS ==========")
+    print("Shape:", vectors.shape)
+    print("First vector:", vectors[0])
+
+    # 4. Build vector store
+    store = build_store(CV, emb, "sara")
+    print("\n========== 4. VECTOR STORE ==========")
+    print("Number of chunks:", len(chunks))
+
+    # 5. Extract requirements
+    requirements = split_requirements(OFFER)
+    print("\n========== 5. REQUIREMENTS ==========")
+    for req in requirements:
+        print("-", req)
+
+    # 6. Retrieve evidence
+    results = evidence_for_offer(OFFER, store, emb, k=2)
+    print("\n========== 6. RETRIEVED EVIDENCE ==========")
+    for result in results:
+        print("\nRequirement:", result["requirement"])
+        for evidence in result["evidence"]:
+            print("Section:", evidence["section"])
+            print("Score:", evidence["score"])
+            print("Text:", evidence["text"])
+
+    assert len(chunks) > 0
+    assert len(requirements) > 0
+    assert len(results) == len(requirements)
+
