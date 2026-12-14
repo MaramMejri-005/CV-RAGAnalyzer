@@ -1,11 +1,12 @@
-﻿"""Appel du LLM (Gemini gratuit via l'endpoint compatible OpenAI), réponse en JSON."""
+﻿"""LLM client (Gemini through the OpenAI-compatible endpoint); answers are parsed as JSON."""
 import json
 import os
 import re
 import time
 
 from dotenv import load_dotenv
-from openai import APIConnectionError, APIStatusError, OpenAI, RateLimitError
+from openai import (APIConnectionError, APIStatusError, InternalServerError,
+                    OpenAI, RateLimitError)
 
 load_dotenv(encoding="utf-8-sig")
 
@@ -25,12 +26,18 @@ def _client() -> OpenAI:
 
 
 def _parse_json(raw: str) -> dict:
+    # Models sometimes wrap the JSON in a ```json fence: strip it before parsing
     raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw.strip())
     return json.loads(raw)
 
 
-def ask_json(system: str, user: str, retries: int = 3) -> dict:
+def ask_json(system: str, user: str, retries: int = 4) -> dict:
+    """Ask the model for a JSON answer.
+
+    Retries on invalid JSON, quota limits (429) and temporary server errors (5xx).
+    """
     client = _client()
+    last = "réponse non JSON"
     for attempt in range(retries):
         try:
             resp = client.chat.completions.create(
@@ -41,9 +48,11 @@ def ask_json(system: str, user: str, retries: int = 3) -> dict:
             )
             return _parse_json(resp.choices[0].message.content or "")
         except json.JSONDecodeError:
-            continue
-        except (RateLimitError, APIConnectionError):
-            time.sleep(5 * 2 ** attempt)
-        except APIStatusError as e:
-            raise LLMError(f"Erreur API ({e.status_code}) : vérifie LLM_API_KEY et LLM_MODEL") from e
-    raise LLMError(f"Erreur API ({e.status_code}) : {e.message}") from e
+            last = "JSON invalide"
+        except (RateLimitError, InternalServerError, APIConnectionError) as e:
+            last = f"service temporairement indisponible ({type(e).__name__})"
+            if attempt < retries - 1:
+                time.sleep(5 * 2 ** attempt)    # 5 s, 10 s, 20 s
+        except APIStatusError as e:             # 400, 401, 404...: retrying is useless
+            raise LLMError(f"Erreur API ({e.status_code}) : {e.response.text[:300]}") from e
+    raise LLMError(f"Échec après {retries} tentatives : {last}")
