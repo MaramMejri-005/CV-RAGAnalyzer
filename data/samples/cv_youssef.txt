@@ -1,0 +1,25 @@
+﻿Youssef Trabelsi
+Développeur Java | Backend
+youssef.trabelsi@example.com | Sfax, Tunisie
+
+Profil
+Développeur junior orienté backend, à l'aise avec Java et les bases de données relationnelles.
+
+Expérience
+Stage d'été - Développeur Java, WebSolutions (Sfax) - 2024
+Développement de services REST avec Spring Boot pour une application de gestion de commandes.
+Écriture de requêtes SQL et optimisation de tables MySQL.
+Mise en place d'un pipeline CI avec GitHub Actions pour lancer les tests automatiquement.
+
+Projets
+Application de réservation de salles : Spring Boot, MySQL et Docker Compose.
+Petit script de scraping en Python pour collecter des annonces (notions de base).
+
+Formation
+Licence en Informatique, ISET Sfax - 2021-2024
+
+Compétences
+Java, Spring Boot, SQL, MySQL, Git, GitHub Actions, Docker, Python (notions)
+
+Langues
+Arabe (natif), Français (courant), Anglais (A2)

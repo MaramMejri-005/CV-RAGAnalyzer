@@ -10,6 +10,9 @@ from .store import VectorStore
 
 def build_store(cv_text: str, embedder, doc_id: str = "cv") -> VectorStore:
     chunks = chunk_cv(cv_text, doc_id)
+    # Data minimization: the header (name, e-mail, phone) is never indexed,
+    # so it can never be sent to the LLM. Keep everything if nothing else exists.
+    chunks = [c for c in chunks if c.section != "entete"] or chunks
     store = VectorStore()
     store.add(embedder.encode([c.text for c in chunks]), [c.to_dict() for c in chunks])
     return store

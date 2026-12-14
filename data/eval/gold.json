@@ -1,0 +1,22 @@
+﻿{
+  "cvs": {
+    "sara": "data/samples/cv_sara.txt",
+    "youssef": "data/samples/cv_youssef.txt"
+  },
+  "requirements": [
+    {"text": "Bac+3 minimum en informatique", "type": "must",
+     "expected": {"sara": "covered", "youssef": "covered"}},
+    {"text": "Maîtrise de Python", "type": "must",
+     "expected": {"sara": "covered", "youssef": "partial"}},
+    {"text": "Expérience avec FastAPI ou Flask", "type": "must",
+     "expected": {"sara": "covered", "youssef": "missing"}},
+    {"text": "Bonne connaissance de SQL", "type": "must",
+     "expected": {"sara": "covered", "youssef": "covered"}},
+    {"text": "Maîtrise avancée de Docker et Kubernetes", "type": "nice",
+     "expected": {"sara": "partial", "youssef": "partial"}},
+    {"text": "Expérience en CI/CD", "type": "nice",
+     "expected": {"sara": "missing", "youssef": "covered"}},
+    {"text": "Expérience cloud AWS ou Azure", "type": "nice",
+     "expected": {"sara": "missing", "youssef": "missing"}}
+  ]
+}

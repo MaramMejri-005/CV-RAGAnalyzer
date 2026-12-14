@@ -13,7 +13,7 @@ SAMPLES = Path("data/samples")
 LABEL = {
     "covered": "Couvert",
     "partial": "Partiel",
-    "missing": "Absent streamlit run app.py"
+    "missing": "Absent "
 }
 
 st.set_page_config(
