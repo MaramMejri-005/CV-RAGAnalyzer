@@ -4,3 +4,4 @@ python-dotenv
 numpy
 sentence-transformers
 openai
+streamlit
