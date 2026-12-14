@@ -1,4 +1,4 @@
-"""Découpe un CV en chunks par section."""
+"""Split a CV into chunks by section."""
 import re
 from dataclasses import dataclass, asdict
 
@@ -36,7 +36,7 @@ def _heading_of(line: str):
 
 
 def split_sections(text: str):
-    """Retourne [(section, corps)] ; le texte avant le premier titre devient « entete »."""
+    """Returns [(section, body)]; text before the first heading becomes "header"."""
     out, current, buf = [], "entete", []
     for line in text.splitlines():
         h = _heading_of(line)
@@ -60,7 +60,7 @@ def _windows(words, size, overlap):
 
 
 def _pack(body: str, max_words: int, overlap: int):
-    """Regroupe les paragraphes jusqu'à max_words ; fenêtre glissante si un paragraphe est trop long."""
+    """Groups paragraphs up to max_words; uses a sliding window if a paragraph is too long."""
     pieces, cur, cur_n = [], [], 0
     for para in re.split(r"\n\s*\n", body):
         words = para.split()
