@@ -28,7 +28,7 @@ def analyze(cv_text: str, offer_text: str, embedder, k: int = 2) -> dict:
 
 def print_report(report: dict) -> None:
     """Print the score and the verdict of each requirement."""
-    print(f"\nScore de compatibilité : {report['score']} / 100\n")
+    print(f"\nCompatibility score : {report['score']} / 100\n")
     for r in report["results"]:
         print(f"[{LABEL[r['verdict']]:7}] ({r['type']}) {r['text']}")
         if r["quote"]:
@@ -44,7 +44,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Analyse la compatibilité entre un CV et une offre")
     ap.add_argument("cv")
     ap.add_argument("offer")
-    ap.add_argument("-k", type=int, default=2, help="nombre de preuves par exigence")
+    ap.add_argument("-k", type=int, default=2, help="nombre de Evidence per requirement")
     ap.add_argument("--offline", action="store_true",
                     help="embedder à hachage (sans téléchargement de modèle ; le LLM reste utilisé)")
     a = ap.parse_args()

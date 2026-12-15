@@ -23,7 +23,7 @@ def test_fallback_to_similarity_score_when_llm_unavailable(monkeypatch):
 
     res = judge.judge_requirements(ITEMS)
 
-    print("\n=== Résultats du fallback ===")
+    print("\n=== Results du fallback ===")
     for r in res:
         best = max((ev["score"] for ev in r["evidence"]), default=0.0)
         print(r["text"], "| Score:", best,

@@ -84,7 +84,7 @@ def show_report(report: dict) -> None:
         if r["type"] == "must" and r["verdict"] == "missing"
     ]
 
-    st.subheader("Résultat")
+    st.subheader("Result")
 
     if any(r["method"] == "score" for r in results):
         st.warning(
@@ -95,13 +95,13 @@ def show_report(report: dict) -> None:
 
     c1, c2, c3 = st.columns(3)
 
-    c1.metric("Score de compatibilité", f"{score} %")
+    c1.metric("Compatibility score", f"{score} %")
     c2.metric(
-        "Exigences couvertes",
+        "Requirements covered",
         f"{counts['covered']} / {len(results)}"
     )
     c3.metric(
-        "Obligatoires absentes",
+        "Missing mandatory",
         len(missing_must)
     )
 
@@ -165,7 +165,7 @@ def show_report(report: dict) -> None:
 st.title("CV RAG Analyzer")
 
 st.write(
-    "Compare un CV à une offre d'emploi. "
+    "Compare un CV à une Job offer. "
     "Chaque verdict est justifié par un passage du CV."
 )
 
@@ -181,7 +181,7 @@ with st.sidebar:
     st.header("Options")
 
     fast_mode = st.checkbox(
-        "Mode rapide (embeddings simplifiés)",
+        "Fast mode (simplified embeddings)",
         value=False,
         help=(
             "Aucun téléchargement de modèle, mais les preuves "
@@ -190,14 +190,14 @@ with st.sidebar:
     )
 
     k = st.slider(
-        "Preuves par exigence",
+        "Evidence per requirement",
         min_value=1,
         max_value=4,
         value=2
     )
 
     use_samples = st.checkbox(
-        "Utiliser les exemples fournis",
+        "Use provided examples",
         value=False
     )
 
@@ -215,7 +215,7 @@ with col_cv:
 with col_offer:
 
     offer_text = st.text_area(
-        "Offre d'emploi",
+        "Job offer",
         height=250
     )
 
