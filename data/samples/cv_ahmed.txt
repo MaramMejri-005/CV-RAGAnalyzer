@@ -1,0 +1,24 @@
+AHMED BEN SALEM
+Développeur Python Junior
+Email : ahmed.example@email.com | Tunis
+
+PROFIL
+Développeur junior titulaire d'une licence en informatique, orienté développement backend et conception d'API.
+
+FORMATION
+Licence en informatique — 2024
+Institut supérieur d'informatique
+
+COMPÉTENCES TECHNIQUES
+- Python : bonne maîtrise, programmation orientée objet, scripts et manipulation de données.
+- FastAPI : création d'API REST, validation des données avec Pydantic.
+- SQL : bonne connaissance de PostgreSQL, jointures, sous-requêtes et requêtes CRUD.
+- Docker : utilisation de Docker et Docker Compose pour lancer des applications.
+- Kubernetes : notions de base, déploiement et concepts de pods/services étudiés en formation.
+
+PROJETS
+- API de gestion de tâches développée avec Python et FastAPI.
+- Base de données PostgreSQL pour une application de gestion.
+
+EXPÉRIENCE
+Stage de 2 mois en développement backend : développement de fonctionnalités Python et tests d'API.

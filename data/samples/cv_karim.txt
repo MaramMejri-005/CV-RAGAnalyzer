@@ -1,0 +1,24 @@
+KARIM GHARBI
+Développeur Frontend Junior
+Email : karim.example@email.com | Monastir
+
+PROFIL
+Développeur frontend junior spécialisé dans la création d'interfaces web.
+
+FORMATION
+Licence en informatique — 2025
+
+COMPÉTENCES TECHNIQUES
+- JavaScript, TypeScript, HTML, CSS.
+- React : composants, hooks et gestion des formulaires.
+- Python : aucune expérience professionnelle ou académique déclarée.
+- SQL : notions de base, requêtes simples SELECT.
+- Git et GitHub : branches, commits et pull requests.
+- GitHub Actions : notions de base pour lancer automatiquement des vérifications lors d'un push.
+
+PROJETS
+- Application web de réservation développée avec React.
+- Site vitrine responsive avec React et TypeScript.
+
+EXPÉRIENCE
+Projet universitaire en développement frontend.

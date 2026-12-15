@@ -1,0 +1,23 @@
+LINA TRABELSI
+Data Analyst Junior
+Email : lina.example@email.com | Sousse
+
+PROFIL
+Jeune diplômée en informatique, intéressée par l'analyse de données et la visualisation.
+
+FORMATION
+Licence en informatique — 2025
+Établissement universitaire tunisien
+
+COMPÉTENCES TECHNIQUES
+- Python : notions de base, scripts simples et manipulation de fichiers avec pandas.
+- SQL : bonne maîtrise des requêtes SELECT, jointures, agrégations et sous-requêtes.
+- Excel : tableaux croisés dynamiques et nettoyage de données.
+- Power BI : création de tableaux de bord.
+
+PROJETS
+- Analyse d'un jeu de données de ventes avec Python et pandas.
+- Création d'un tableau de bord Power BI à partir de données SQL.
+
+EXPÉRIENCE
+Stage de 1 mois en analyse de données : préparation de rapports et vérification de données.

@@ -1,0 +1,25 @@
+NOUR MANSOUR
+Ingénieure DevOps Junior
+Email : nour.example@email.com | Tunis
+
+PROFIL
+Ingénieure junior orientée automatisation, intégration continue et déploiement cloud.
+
+FORMATION
+Diplôme national d'ingénieur en informatique — 2025
+
+COMPÉTENCES TECHNIQUES
+- Docker : maîtrise avancée, images optimisées, Docker Compose et gestion des conteneurs.
+- Kubernetes : déploiement et administration de workloads, services et configurations.
+- CI/CD : pipelines GitLab CI et GitHub Actions, automatisation des tests et déploiements.
+- AWS : utilisation d'EC2, S3 et IAM dans des projets pratiques.
+- Python : scripts d'automatisation simples.
+- SQL : notions de base et requêtes simples.
+- FastAPI / Flask : aucune expérience déclarée.
+
+PROJETS
+- Mise en place d'un pipeline CI/CD pour tester et déployer une application conteneurisée.
+- Déploiement d'une application sur AWS avec Docker.
+
+EXPÉRIENCE
+Stage de 3 mois en DevOps : automatisation de tâches et maintenance de pipelines.

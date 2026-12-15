@@ -1,0 +1,27 @@
+AMINE JERBI
+Étudiant en informatique
+Email : amine.example@email.com | Mahdia
+
+PROFIL
+Étudiant débutant à la recherche d'un premier stage en développement logiciel.
+
+FORMATION
+Deuxième année de licence en informatique — en cours
+Baccalauréat — 2024
+
+COMPÉTENCES TECHNIQUES
+- Python : notions de base, variables, conditions, boucles et fonctions simples.
+- SQL : notions de base, création de tables et requêtes SELECT simples.
+- HTML et CSS : bases.
+- Git : commandes de base.
+- FastAPI / Flask : aucune expérience déclarée.
+- Docker / Kubernetes : aucune expérience déclarée.
+- CI/CD : aucune expérience déclarée.
+- AWS / Azure : aucune expérience déclarée.
+
+PROJETS
+- Petits exercices Python réalisés dans le cadre des cours.
+- Mini-projet de gestion de bibliothèque avec une base de données relationnelle.
+
+EXPÉRIENCE
+Aucune expérience professionnelle pour le moment.
